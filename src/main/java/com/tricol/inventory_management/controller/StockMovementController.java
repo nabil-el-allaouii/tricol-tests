@@ -23,18 +23,18 @@ public class StockMovementController {
 
     @GetMapping
     public ResponseEntity<Page<StockMovement>> searchMovements(
-            @RequestParam(required = false) Long produitId,
-            @RequestParam(required = false) String reference,
-            @RequestParam(required = false) MovementType type,
-            @RequestParam(required = false) String numeroLot,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateDebut,
-            @RequestParam(required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime dateFin,
+            @RequestParam(name = "productId",required = false) Long productId,
+            @RequestParam(name = "reference",required = false) String reference,
+            @RequestParam(name = "type",required = false) MovementType type,
+            @RequestParam(name = "lotNumber",required = false) String lotNumber,
+            @RequestParam(name = "startDate",required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime startDate,
+            @RequestParam(name = "endDate",required = false) @DateTimeFormat(iso = DateTimeFormat.ISO.DATE_TIME) LocalDateTime endDate,
             @RequestParam(defaultValue = "0") int page,
             @RequestParam(defaultValue = "10") int size) {
 
         Pageable pageable = PageRequest.of(page, size, Sort.by("movementDate").descending());
         Page<StockMovement> movements = stockService.searchMovements(
-                produitId, reference, type, numeroLot, dateDebut, dateFin, pageable);
+                productId, reference, type, lotNumber, startDate, endDate, pageable);
         
         return ResponseEntity.ok(movements);
     }

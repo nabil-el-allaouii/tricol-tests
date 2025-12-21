@@ -96,6 +96,7 @@ class ExitSlipServiceFIFOTest {
         // Then
         assertEquals(70, lot.getRemainingQuantity());
         verify(stockLotRepository).save(lot);
+
         verify(stockMovementRepository).save(argThat(movement ->
                 movement.getMovementType() == MovementType.SORTIE &&
                 movement.getQuantity() == 30 &&
@@ -134,7 +135,7 @@ class ExitSlipServiceFIFOTest {
 
         ExitSlipItem item = ExitSlipItem.builder()
                 .product(product)
-                .quantity(100) // Requires both lots
+                .quantity(100)
                 .exitSlip(exitSlip)
                 .build();
         exitSlip.getItems().add(item);
@@ -150,8 +151,8 @@ class ExitSlipServiceFIFOTest {
         exitSlipService.validateExitSlip(1L);
 
         // Then
-        assertEquals(0, lot1.getRemainingQuantity()); // Fully consumed
-        assertEquals(30, lot2.getRemainingQuantity()); // Partially consumed
+        assertEquals(0, lot1.getRemainingQuantity());
+        assertEquals(30, lot2.getRemainingQuantity());
         verify(stockLotRepository, times(2)).save(any(StockLot.class));
         verify(stockMovementRepository, times(2)).save(any(StockMovement.class));
     }
@@ -242,7 +243,6 @@ class ExitSlipServiceFIFOTest {
 
     @Test
     void testFIFO_OldestLotConsumedFirst() {
-        // Given: Three lots with different dates
         StockLot oldestLot = StockLot.builder()
                 .id(1L)
                 .lotNumber("LOT-001")
@@ -280,7 +280,7 @@ class ExitSlipServiceFIFOTest {
 
         ExitSlipItem item = ExitSlipItem.builder()
                 .product(product)
-                .quantity(60) // Consumes oldest + part of middle
+                .quantity(60)
                 .exitSlip(exitSlip)
                 .build();
         exitSlip.getItems().add(item);
@@ -296,9 +296,9 @@ class ExitSlipServiceFIFOTest {
         exitSlipService.validateExitSlip(1L);
 
         // Then
-        assertEquals(0, oldestLot.getRemainingQuantity()); // Fully consumed
-        assertEquals(10, middleLot.getRemainingQuantity()); // Partially consumed
-        assertEquals(50, newestLot.getRemainingQuantity()); // Untouched
+        assertEquals(0, oldestLot.getRemainingQuantity());
+        assertEquals(10, middleLot.getRemainingQuantity());
+        assertEquals(50, newestLot.getRemainingQuantity());
     }
 
     @Test

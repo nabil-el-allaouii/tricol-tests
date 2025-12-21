@@ -103,7 +103,7 @@ public class StockService {
                 .reduce(BigDecimal.ZERO, BigDecimal::add);
     }
 
-    @Transactional(readOnly = true)
+
     public Page<StockMovement> searchMovements(
             Long productId,
             String reference,
@@ -113,7 +113,7 @@ public class StockService {
             LocalDateTime endDate,
             Pageable pageable) {
         
-        Specification<StockMovement> spec = Specification.where(StockMovementSpecification.hasProductId(productId))
+        Specification<StockMovement> spec = Specification.allOf(StockMovementSpecification.hasProductId(productId))
                 .and(StockMovementSpecification.hasProductReference(reference))
                 .and(StockMovementSpecification.hasMovementType(type))
                 .and(StockMovementSpecification.hasLotNumber(lotNumber))
