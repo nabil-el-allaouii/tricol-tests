@@ -1,0 +1,51 @@
+databaseChangeLog:
+  - changeSet:
+      id: 1765970450803-1
+      author: LENOVO
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - createTable:
+            columns:
+              - column:
+                  autoIncrement: true
+                  constraints:
+                    nullable: false
+                    primaryKey: true
+                    primaryKeyName: pk_user_permissions
+                  name: id
+                  type: BIGINT
+              - column:
+                  constraints:
+                    nullable: false
+                  name: user_id
+                  type: BIGINT
+              - column:
+                  name: permission_id
+                  type: BIGINT
+              - column:
+                  name: is_enabled
+                  type: BOOLEAN
+            tableName: user_permissions
+  - changeSet:
+      id: 1765970450803-2
+      author: LENOVO
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: permission_id
+            baseTableName: user_permissions
+            constraintName: FK_USER_PERMISSIONS_ON_PERMISSION
+            referencedColumnNames: id
+            referencedTableName: permission
+  - changeSet:
+      id: 1765970450803-3
+      author: LENOVO
+      objectQuotingStrategy: QUOTE_ONLY_RESERVED_WORDS
+      changes:
+        - addForeignKeyConstraint:
+            baseColumnNames: user_id
+            baseTableName: user_permissions
+            constraintName: FK_USER_PERMISSIONS_ON_USER
+            referencedColumnNames: id
+            referencedTableName: users
+
