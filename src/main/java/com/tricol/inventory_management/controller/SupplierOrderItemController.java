@@ -7,6 +7,7 @@ import com.tricol.inventory_management.service.SupplierOrderItemService;
 import jakarta.validation.Valid;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.util.List;
@@ -20,26 +21,31 @@ public class SupplierOrderItemController {
     }
 
     @GetMapping("/api/v1/supplier-order-items/{id}")
+    @PreAuthorize("hasAuthority('SUPPLIER_ORDER_ITEM_READ')")
     public ResponseEntity<SupplierOrderItemResponseDTO> getById(@PathVariable Long id) {
         return ResponseEntity.ok(service.getItemById(id));
     }
 
     @GetMapping("/api/v1/supplier-orders/{orderId}/items")
+    @PreAuthorize("hasAuthority('SUPPLIER_ORDER_ITEM_READ')")
     public ResponseEntity<List<SupplierOrderItemResponseDTO>> getItemsByOrder(@PathVariable Long orderId) {
         return ResponseEntity.ok(service.getItemsByOrder(orderId));
     }
 
     @PostMapping("/api/v1/supplier-orders/{orderId}/items")
+    @PreAuthorize("hasAuthority('SUPPLIER_ORDER_ITEM_CREATE')")
     public ResponseEntity<SupplierOrderItemResponseDTO> create(@PathVariable Long orderId, @Valid @RequestBody SupplierOrderItemRequestDTO request) {
         return ResponseEntity.status(HttpStatus.CREATED).body(service.createItem(orderId, request));
     }
 
     @PutMapping("/api/v1/supplier-order-items/{id}")
+    @PreAuthorize("hasAuthority('SUPPLIER_ORDER_ITEM_UPDATE')")
     public ResponseEntity<SupplierOrderItemResponseDTO> update(@PathVariable Long id, @Valid @RequestBody SupplierOrderItemUpdateDTO request) {
         return ResponseEntity.ok(service.updateItem(id, request));
     }
 
     @DeleteMapping("/api/v1/supplier-order-items/{id}")
+    @PreAuthorize("hasAuthority('SUPPLIER_ORDER_ITEM_DELETE')")
     public ResponseEntity<Void> delete(@PathVariable Long id) {
         service.deleteItem(id);
         return ResponseEntity.noContent().build();
