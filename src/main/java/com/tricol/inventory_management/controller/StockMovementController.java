@@ -10,6 +10,7 @@ import org.springframework.data.domain.Pageable;
 import org.springframework.data.domain.Sort;
 import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.access.prepost.PreAuthorize;
 import org.springframework.web.bind.annotation.*;
 
 import java.time.LocalDateTime;
@@ -22,6 +23,7 @@ public class StockMovementController {
     private final StockService stockService;
 
     @GetMapping
+    @PreAuthorize("hasAuthority('STOCK_MOVEMENT_READ')")
     public ResponseEntity<Page<StockMovement>> searchMovements(
             @RequestParam(name = "productId",required = false) Long productId,
             @RequestParam(name = "reference",required = false) String reference,
