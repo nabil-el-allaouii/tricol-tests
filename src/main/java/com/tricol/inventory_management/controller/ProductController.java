@@ -21,7 +21,7 @@ public class ProductController {
     }
 
     @GetMapping
-    @PreAuthorize("hasAuthority('PRODUCT_READ')")
+//    @PreAuthorize("hasAuthority('PRODUCT_READ')")
     public ResponseEntity<List<ProductResponseDTO>> getAllProducts() {
         return ResponseEntity.ok().body(productService.findAllProducts());
     }
